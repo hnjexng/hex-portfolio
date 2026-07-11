@@ -1,0 +1,118 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { border: none; background: none; font-family: inherit; cursor: pointer; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.works {
+  position: relative;
+  width: 1440px;
+  min-height: 1024px;
+  background-color: #ffffff;
+  transform-origin: top left;
+  padding-bottom: 80px;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: relative;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* 아코디언 */
+.accordion-wrap {
+  margin-top: 48px;
+  margin-left: 297px;
+  width: 846px;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #eef0f3;
+}
+
+.accordion-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 20px 0;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+  color: #000000;
+}
+.accordion-toggle .arrow {
+  display: inline-block;
+  font-size: 14px;
+  color: #9a9a9a;
+  transition: transform 0.3s ease;
+}
+.accordion-toggle:hover { opacity: 0.6; }
+.accordion-item.open .accordion-toggle .arrow {
+  transform: rotate(90deg);
+}
+
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  width: 1440px;
+  margin-left: -297px;
+}
+.accordion-item.open .accordion-panel {
+  max-height: 2700px; /* DESIGN 콘텐츠 실제 높이(2524px)보다 넉넉하게 */
+}
+
+.accordion-inner {
+  padding: 0 0 32px 0;
+}
+
+.coming-soon {
+  font-size: 14px;
+  color: #9a9a9a;
+  padding: 20px 0 40px;
+}
+
+/* 안내 문구 */
+.click-drag-to {
+  margin-left: 297px;
+  margin-top: 48px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+  color: rgba(0, 0, 170, 0.92);
+  text-decoration: underline;
+  white-space: nowrap;
+}

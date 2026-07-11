@@ -1,0 +1,305 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.contact {
+  position: relative;
+  width: 1440px;
+  height: 1486px;
+  background-color: #0000aa;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* 헤더 - 다른 페이지와 동일 구조 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* ===== 영수증 프린터 모션 ===== */
+
+/* 프린터 헤드 (영수증이 뽑혀 나오는 슬롯) */
+.printer-slot {
+  position: absolute;
+  top: 187px;
+  left: 451px;
+  width: 538px;
+  height: 14px;
+  background-color: #161616;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+}
+.printer-slot::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #ff3b3b;
+  opacity: 0;
+}
+.printer-slot.is-printing::before {
+  opacity: 1;
+  animation: printLightBlink 0.6s ease-in-out infinite;
+}
+@keyframes printLightBlink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* 영수증 종이 - height 0에서 실제 높이까지 자라나며 "출력"됨 */
+.receipt-clip {
+  position: absolute;
+  top: 201px;
+  left: 451px;
+  width: 538px;
+  height: 0;
+  overflow: hidden;
+  background-color: #fbfbfb;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  z-index: 4;
+  transition: height 2.6s cubic-bezier(0.16, 0.68, 0.24, 1);
+}
+.receipt-clip.printed {
+  height: 1230px;
+}
+
+/* 인쇄 완료 후 나타나는 절취선(지그재그) 하단 마감 */
+.receipt-clip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 12px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #0000aa 50%),
+    linear-gradient(45deg, #0000aa 50%, transparent 50%);
+  background-size: 20px 12px, 20px 12px;
+  background-position: 0 0, 0 0;
+  background-repeat: repeat-x;
+  opacity: 0;
+  transition: opacity 0.4s ease 2.5s;
+}
+.receipt-clip.printed::after {
+  opacity: 1;
+}
+
+/* 영수증 내부 콘텐츠 - .receipt-clip 기준 좌표로 재계산됨 */
+.rc-id {
+  position: absolute;
+  top: 16px;
+  left: 412px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 15px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.rc-logo {
+  position: absolute;
+  top: 8px;
+  left: 232px;
+  width: 74px;
+  height: 98px;
+  object-fit: contain;
+}
+
+.rc-title {
+  position: absolute;
+  top: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 40px;
+  letter-spacing: -0.4px;
+  line-height: 37px;
+  white-space: nowrap;
+}
+
+.rc-desc {
+  position: absolute;
+  top: 222px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 316px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.rc-barcode {
+  position: absolute;
+  top: 301px;
+  left: 199px;
+  width: 142px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.rc-reach-me {
+  position: absolute;
+  top: 358px;
+  left: 38px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  white-space: nowrap;
+}
+
+.rc-label {
+  position: absolute;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  white-space: nowrap;
+}
+.rc-value {
+  position: absolute;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  white-space: nowrap;
+}
+.rc-value.is-accent { color: #0000aa; }
+
+.rc-label-email    { top: 376px; left: 71px; }
+.rc-value-email    { top: 376px; right: 38px; left: auto; text-align: right; }
+.rc-label-instagram{ top: 394px; left: 71px; }
+.rc-value-instagram{ top: 394px; right: 38px; left: auto; text-align: right; }
+.rc-label-behance   { top: 413px; left: 71px; }
+.rc-value-behance   { top: 413px; right: 38px; left: auto; text-align: right; }
+.rc-label-location { top: 454px; left: 71px; }
+.rc-value-location  { top: 454px; right: 38px; left: auto; text-align: right; }
+
+.rc-thankyou {
+  position: absolute;
+  top: 538px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 204px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 절취선 스타일 구분선 (line-1.svg 대체) */
+.rc-divider {
+  position: absolute;
+  top: 609px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 467px;
+  height: 0;
+  border-top: 1px dashed #b9b9b9;
+}
+
+.rc-aira {
+  position: absolute;
+  top: 648px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 453px;
+  height: 199px;
+  object-fit: contain;
+}
+
+.rc-status {
+  position: absolute;
+  top: 875px;
+  left: 36px;
+  width: 464px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rc-portfolio {
+  position: absolute;
+  top: 990px;
+  left: 36px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.rc-quote {
+  position: absolute;
+  top: 1074px;
+  left: 89px;
+  width: 364px;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  letter-spacing: -0.13px;
+  line-height: 1.6;
+}
+
+.rc-spotify {
+  position: absolute;
+  top: 1167px;
+  left: 36px;
+  width: 155px;
+  height: 37px;
+  object-fit: contain;
+}

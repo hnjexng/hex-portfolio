@@ -1,0 +1,330 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+/* 스케일 래퍼 - 뷰포트 폭에 맞춰 전체 디자인을 통째로 확대/축소 */
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 페이지 전체 스크롤 컨테이너 (고정 디자인, 스케일로 반응형 처리) */
+.coure-hero {
+  position: relative;
+  width: 1440px;
+  height: 2595px;
+  background-color: #ffffff;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo {
+  font-size: 20px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+.hex-logo img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+.menu-items { display: flex; gap: 48px; }
+.item {
+  font-weight: 500;
+  font-size: 15px;
+  color: #242424;
+  white-space: nowrap;
+}
+.item:hover { opacity: 0.6; }
+
+/* 좌/우 코너 이미지 무한 스크롤 컨테이너 */
+.corner-col {
+  position: absolute;
+  top: 997px;
+  width: 119px;
+  height: 463px;
+  overflow: hidden;
+  z-index: 2;
+}
+.corner-col-left { left: 86px; }
+.corner-col-right { left: 1236px; }
+
+.corner-track {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.corner-track img {
+  width: 119px;
+  height: 136px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-up {
+  animation: cornerScrollUp 16s linear infinite;
+}
+.track-down {
+  animation: cornerScrollDown 16s linear infinite;
+}
+@keyframes cornerScrollUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes cornerScrollDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+
+/* 상단 5인 그룹샷 배경 - 화면 가로 전체를 꽉 채움 (풀블리드) */
+.member-bg {
+  position: absolute;
+  top: 0;
+  left: -137px;
+  width: 1692px;
+  height: 1057px;
+  z-index: 1;
+  overflow: hidden;
+}
+.member-bg .element {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+}
+.member-bg .group {
+  position: absolute;
+  top: 617px;
+  left: 137px;
+  width: 1440px;
+  height: 360px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
+}
+
+/* COuRE 아웃라인 로고 */
+.coure-outline {
+  position: absolute;
+  top: 427px;
+  left: calc(50% - 542px);
+  width: 1084px;
+  height: 234px;
+  z-index: 3;
+}
+
+/* Frutiger Aero 배경 + 360도 영상 - 화면 가로 전체를 꽉 채움 */
+.fa-bg {
+  position: absolute;
+  top: 1713px;
+  left: 0;
+  width: 1440px;
+  height: 882px;
+  z-index: 1;
+  overflow: hidden;
+}
+.video-360-container {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  width: 100%;
+  height: 806px;
+}
+.gemini-generated {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #eee;
+}
+.fa-bg .rectangle {
+  position: absolute;
+  top: 522px;
+  left: 0;
+  width: 100%;
+  height: 360px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
+}
+
+/* 하단 멤버 페이지 네비게이션 (iOS 스타일) */
+.ios-mb-nav {
+  position: absolute;
+  top: 1969px;
+  left: 178px;
+  width: 1094px;
+  height: 254px;
+  display: flex;
+  gap: 78px;
+  z-index: 4;
+}
+.mb-item {
+  width: 156px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.mb-item:hover { opacity: 0.7; }
+.mb-thumb {
+  width: 156px;
+  height: 228px;
+  object-fit: cover;
+  display: block;
+}
+.mb-label {
+  margin-top: 8px;
+  font-size: 20px;
+  color: #000000;
+}
+
+/* 타이틀 카피 */
+.you-re-not-one-you {
+  position: absolute;
+  top: 997px;
+  left: calc(50% - 176px);
+  width: 352px;
+  font-weight: 600;
+  color: #6c6c6c;
+  font-size: 36px;
+  text-align: center;
+  line-height: 32.4px;
+  text-decoration: underline;
+  z-index: 3;
+}
+.coure-coure {
+  position: absolute;
+  top: 1121px;
+  left: calc(50% - 223px);
+  width: 447px;
+  font-weight: 600;
+  color: #6c6c6c;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.6;
+  z-index: 3;
+}
+
+/* 하단 정보 박스 */
+.itd-booox {
+  position: absolute;
+  top: 1460px;
+  left: 0;
+  width: 1450px;
+  height: 329px;
+}
+.itd-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 329px;
+  background-color: #ffffff;
+}
+.DEBUT-CONCEPT {
+  position: absolute;
+  top: 106px;
+  left: 1175px;
+  font-size: 14px;
+  color: #000000;
+  text-align: right;
+  line-height: 1.6;
+}
+.element-MEMBER-VIRTUAL {
+  position: absolute;
+  top: 154px;
+  left: 86px;
+  width: 280px;
+  font-size: 14px;
+  color: #000000;
+  line-height: 1.6;
+}
+.coure-SINGLE {
+  position: absolute;
+  top: 261px;
+  left: 76px;
+  width: 135px;
+  font-size: 9px;
+  color: #000000;
+  line-height: 1.6;
+}
+.DEBUT-DATE {
+  position: absolute;
+  top: 261px;
+  left: 230px;
+  width: 209px;
+  font-size: 9px;
+  color: #000000;
+  line-height: 1.6;
+}
+.a-self-initiated {
+  position: absolute;
+  top: 261px;
+  left: 457px;
+  width: 231px;
+  font-size: 9px;
+  color: #000000;
+  line-height: 1.6;
+}
+.logo-typo {
+  position: absolute;
+  top: 99px;
+  left: 86px;
+  width: 190px;
+  height: 41px;
+}
+.element-logo {
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 133px);
+  width: 256px;
+  height: 256px;
+  object-fit: cover;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.element-logo::-webkit-media-controls {
+  display: none !important;
+}
+.blacklogomp {
+  position: absolute;
+  top: 238px;
+  left: 1186px;
+  width: 169px;
+  height: 83px;
+}
+.whitelogomp {
+  position: absolute;
+  width: 70.07%;
+  height: 12.31%;
+  top: 87.69%;
+  left: 29.93%;
+  z-index: 10;
+}

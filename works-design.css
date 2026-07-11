@@ -1,0 +1,240 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.works-design {
+  position: relative;
+  width: 1440px;
+  height: 2524px;
+  background-color: #ffffff;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* 좌측 카테고리 네비게이션 */
+.category-nav {
+  position: absolute;
+  top: 199px;
+  left: 284px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  z-index: 5;
+}
+.cat-item {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+  color: #000000;
+  white-space: nowrap;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+.cat-item:hover { opacity: 0.55; }
+.cat-active {
+  background-color: rgba(100, 141, 255, 0.49);
+}
+
+/* 프로젝트 텍스트 블록 */
+.log-of-solitary-self {
+  position: absolute;
+  top: 212px;
+  left: 599px;
+  width: 810px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.span { font-weight: 500; }
+.text-wrapper-2 { font-weight: 400; }
+
+.AIRLINK-frutiger {
+  position: absolute;
+  top: 830px;
+  left: 987px;
+  width: 364px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.brand-concept {
+  position: absolute;
+  top: 1235px;
+  left: 457px;
+  width: 364px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.light-here-light {
+  position: absolute;
+  top: 2099px;
+  left: 754px;
+  width: 415px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.element {
+  position: absolute;
+  top: 2001px;
+  left: 165px;
+  width: 364px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 이미지 배치 */
+.air {
+  position: absolute;
+  top: 375px;
+  left: 701px;
+  width: 648px;
+  height: 432px;
+  object-fit: cover;
+}
+.air-img {
+  position: absolute;
+  top: 171px;
+  left: 801px;
+  width: 508px;
+  height: 284px;
+  object-fit: cover;
+}
+.img {
+  position: absolute;
+  top: 678px;
+  left: 743px;
+  width: 282px;
+  height: 376px;
+  object-fit: cover;
+}
+.yd-img {
+  position: absolute;
+  top: 313px;
+  left: 100px;
+  width: 471px;
+  height: 628px;
+  object-fit: cover;
+}
+.yd-img-2 {
+  position: absolute;
+  top: 655px;
+  left: 358px;
+  width: 317px;
+  height: 422px;
+  object-fit: cover;
+}
+.neo {
+  position: absolute;
+  top: 1131px;
+  left: 621px;
+  width: 301px;
+  height: 414px;
+  object-fit: cover;
+}
+.neo-img {
+  position: absolute;
+  top: 1453px;
+  left: 257px;
+  width: 180px;
+  height: 272px;
+  object-fit: cover;
+}
+.li {
+  position: absolute;
+  top: 1465px;
+  left: 1025px;
+  width: 350px;
+  height: 561px;
+  object-fit: cover;
+}
+.li-img {
+  position: absolute;
+  top: 1827px;
+  left: 833px;
+  width: 348px;
+  height: 275px;
+  object-fit: cover;
+}
+.li-2 {
+  position: absolute;
+  top: 2067px;
+  left: 1066px;
+  width: 267px;
+  height: 267px;
+  object-fit: cover;
+}
+.jin {
+  position: absolute;
+  top: 1745px;
+  left: 473px;
+  width: 252px;
+  height: 187px;
+  object-fit: cover;
+}
+.jin-img {
+  position: absolute;
+  top: 1781px;
+  left: 54px;
+  width: 454px;
+  height: 250px;
+  object-fit: cover;
+}
+.jin-2 {
+  position: absolute;
+  top: 1985px;
+  left: 455px;
+  width: 225px;
+  height: 365px;
+  object-fit: cover;
+}

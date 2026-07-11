@@ -1,0 +1,225 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.member-soi {
+  position: relative;
+  width: 1440px;
+  height: 1026px;
+  background-color: #ffffff;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* 상단 배경 (아쿠아리움/하늘 배경 사진 자리 - 에셋 없어서 그라데이션으로 대체) */
+.ma-sky-bg {
+  position: absolute;
+  top: 64px;
+  left: -7px;
+  width: 1447px;
+  height: 832px;
+  background-image: url("img/sky-bg.png");
+  background-size: cover;
+  background-position: center;
+}
+.ma-sky-fade {
+  position: absolute;
+  top: 524px;
+  left: 0;
+  width: 1447px;
+  height: 292px;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
+}
+
+/* 메인 히어로 포트레이트 */
+.ma-hero {
+  position: absolute;
+  top: 201px;
+  left: 114px;
+  width: 360px;
+  height: 536px;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* ID 카드 배경 블록 + 카드 이미지 (하나의 이미지로 단순화) */
+.ma-id-block {
+  position: absolute;
+  top: 200px;
+  left: 475px;
+  width: 593px;
+  height: 283px;
+  background-color: #5aa4e8;
+  z-index: 2;
+}
+.ma-id-card {
+  position: absolute;
+  top: 201px;
+  left: 495px;
+  width: 547px;
+  height: 214px;
+  object-fit: contain;
+  z-index: 3;
+}
+
+/* 타이포 박스 */
+.ma-typo-box {
+  position: absolute;
+  top: 415px;
+  left: 474px;
+  width: 97px;
+  height: 322px;
+  background-color: #ffffff;
+  z-index: 2;
+}
+.ma-typo-img {
+  position: absolute;
+  top: 511px;
+  left: 484px;
+  width: 78px;
+  height: 130px;
+  object-fit: contain;
+  z-index: 3;
+}
+
+/* 아쿠아 / 오브젝트 컷 */
+.ma-aqua {
+  position: absolute;
+  top: 415px;
+  left: 571px;
+  width: 257px;
+  height: 322px;
+  object-fit: cover;
+  z-index: 2;
+}
+.ma-ob {
+  position: absolute;
+  top: 415px;
+  left: 828px;
+  width: 240px;
+  height: 322px;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* MP3(향수) 배너 - 초록 배경 박스 + 로고 (원본 좌표 그대로, 비율이 정확히 맞아 늘림 없이 배치) */
+.ma-mp-wrap {
+  position: absolute;
+  top: 737px;
+  left: 114px;
+  width: 954px;
+  height: 91px;
+  background-color: #1db72a;
+  z-index: 2;
+}
+.ma-mp-logo {
+  position: absolute;
+  top: 741px;
+  left: 489px;
+  width: 171px;
+  height: 84px;
+  object-fit: contain;
+  z-index: 3;
+}
+
+/* COuRE 로고 */
+.ma-coure-logo {
+  position: absolute;
+  top: 815px;
+  left: 615px;
+  width: 211px;
+  height: 211px;
+  object-fit: contain;
+  z-index: 2;
+}
+
+/* 우측 멤버 선택 네비게이션 */
+.ma-member-nav {
+  position: absolute;
+  top: 215px;
+  left: 1208px;
+  width: 90px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ma-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ma-nav-thumb {
+  width: 79px;
+  height: 105px;
+  object-fit: cover;
+  display: block;
+}
+
+/* 선택된 멤버(소이)만 이미지보다 살짝 큰 회색 사각형을 뒤에 두어 선택 표시 */
+/* 이미지 자체에 우측/하단으로 그림자가 그려져 있어 좌우 패딩을 비대칭으로 보정함 */
+.ma-nav-item.is-current .ma-nav-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 2px 8px 6px;
+  background-color: #d9d9d9;
+}
+
+.ma-nav-label {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #000000;
+  white-space: nowrap;
+  padding: 1px 4px;
+  border-radius: 2px;
+  text-align: center;
+}
+
+/* 현재 페이지(소이) 멤버는 라벨만 하이라이트, 이미지 프레임은 다른 멤버와 동일하게 유지 */
+.ma-nav-item.is-current .ma-nav-label {
+  background-color: #648dff7d;
+  font-weight: 500;
+}

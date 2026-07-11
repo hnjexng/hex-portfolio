@@ -1,0 +1,126 @@
+/* 공통 푸터 - 터미널/모노스페이스 스타일 */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap");
+
+.footer-scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.site-footer {
+  position: relative;
+  width: 1440px;
+  height: 460px;
+  background-color: #ffffff;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+  border-top: 1px solid #eef0f3;
+  transform-origin: top left;
+  color: #0b0b0b;
+}
+
+.footer-hex {
+  position: absolute;
+  top: 36px;
+  left: 45px;
+  display: inline-flex;
+  align-items: center;
+}
+.footer-hex img {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.footer-tagline {
+  position: absolute;
+  top: 108px;
+  left: 46px;
+  font-size: 13px;
+  color: #3a3a3a;
+  white-space: nowrap;
+}
+
+/* 우측 상단 컨택 블록 */
+.footer-contact {
+  position: absolute;
+  top: 78px;
+  left: 974px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+.footer-contact a { color: #0b0b0b; }
+.footer-contact a:hover { opacity: 0.6; }
+
+/* 네비게이션 (체크박스 스타일) */
+.footer-nav {
+  position: absolute;
+  top: 172px;
+  left: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+.footer-nav a {
+  color: #0b0b0b;
+  white-space: nowrap;
+}
+.footer-nav a:hover { opacity: 0.6; }
+.footer-nav .marker {
+  display: inline-block;
+  width: 22px;
+  color: #0b0b0b;
+}
+
+/* 카테고리 체크리스트 (2컬럼) */
+.footer-index {
+  position: absolute;
+  top: 248px;
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: nowrap;
+}
+.footer-index-1 { left: 310px; }
+.footer-index-2 { left: 540px; }
+.footer-index .row {
+  display: flex;
+  gap: 6px;
+}
+.footer-index .letter {
+  width: 14px;
+  font-weight: 700;
+}
+.footer-index .box {
+  width: 20px;
+  display: inline-block;
+}
+.footer-index .sub {
+  padding-left: 20px;
+  color: #6c6c6c;
+}
+
+/* 하단 바 */
+.footer-order {
+  position: absolute;
+  top: 412px;
+  left: 53px;
+  font-size: 13px;
+  color: #3a3a3a;
+}
+.footer-year {
+  position: absolute;
+  top: 412px;
+  left: 660px;
+  font-size: 13px;
+  color: #3a3a3a;
+}
+.footer-backtotop {
+  position: absolute;
+  top: 412px;
+  left: 1252px;
+  font-size: 13px;
+  color: #0b0b0b;
+  font-family: "Atkinson Hyperlegible Mono", monospace;
+}
+.footer-backtotop:hover { opacity: 0.6; }

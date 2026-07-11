@@ -1,0 +1,153 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+}
+a { text-decoration: none; color: inherit; }
+
+/* 스케일 래퍼 */
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-home {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background-color: #ffffff;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 20;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo {
+  font-size: 20px;
+  font-weight: 500;
+  color: #242424;
+  display: inline-flex;
+  align-items: center;
+}
+.hex-logo img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+.menu-items {
+  display: flex;
+  gap: 48px;
+}
+.item {
+  font-family: "Inter", Helvetica;
+  font-weight: 500;
+  font-size: 15px;
+  color: #242424;
+  white-space: nowrap;
+}
+.item:hover { opacity: 0.6; }
+
+/* 타이틀 텍스트 */
+.text-wrapper {
+  position: absolute;
+  top: 227px;
+  left: calc(50% - 75px);
+  font-weight: 500;
+  color: #0000008a;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+/* 호버 시 뜨는 대형 배경 인물 이미지 */
+.big-portrait {
+  position: absolute;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  object-fit: contain;
+}
+
+/* 호버 시 뜨는 변형 이미지 (제자리에서 페이드인/아웃만, 이동 애니메이션 없음) */
+.change-overlay {
+  position: absolute;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  object-fit: contain;
+}
+
+/* 호버 시 뜨는 이름 라벨 */
+.name-label {
+  position: absolute;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  object-fit: cover;
+}
+
+/* 멤버 기본 배치 - big/change 이미지보다 아래 레이어 */
+.member {
+  position: absolute;
+  cursor: pointer;
+  z-index: 2;
+}
+.member-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease;
+}
+.member.is-active .member-img {
+  opacity: 0;
+}
+
+/* 호버 중일 때 타이틀 텍스트만 사라짐, 나머지 멤버는 그대로 유지 */
+.hero-home.is-hovering .text-wrapper {
+  opacity: 0;
+}
+
+/* 로고 */
+.coure-logo-link {
+  position: absolute;
+  height: 28.81%;
+  top: 71.19%;
+  left: calc(50% - 105px);
+  width: 211px;
+  z-index: 4;
+  transition: opacity 0.2s ease;
+}
+.coure-logo-link:hover { opacity: 0.7; }
+.coure-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

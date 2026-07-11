@@ -1,0 +1,168 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.works-branding {
+  position: relative;
+  width: 1440px;
+  height: 2283px;
+  background-color: #ffffff;
+  transform-origin: top left;
+}
+
+/* 헤더 - 다른 페이지와 동일 구조 (height 고정값 넣지 않음) */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* 좌측 카테고리 네비게이션 - works-design.css와 동일한 규칙 재사용 */
+.category-nav {
+  position: absolute;
+  top: 199px;
+  left: 284px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  z-index: 5;
+}
+.cat-item {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+  color: #000000;
+  white-space: nowrap;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+.cat-item:hover { opacity: 0.55; }
+.cat-active {
+  background-color: rgba(100, 141, 255, 0.49);
+}
+
+/* 프로젝트 텍스트 블록 */
+.brand-zepeto-text {
+  position: absolute;
+  top: 1985px;
+  left: 599px;
+  width: 810px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.brand-modose-text {
+  position: absolute;
+  top: 827px;
+  left: 599px;
+  width: 478px;
+  font-weight: 400;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.span { font-weight: 500; }
+.text-wrapper-2 { font-weight: 400; }
+
+/* 이미지 배치 (brand- 접두어로 works-design.css 클래스와 충돌 방지) */
+.brand-mod {
+  position: absolute;
+  top: 506px;
+  left: 111px;
+  width: 592px;
+  height: 333px;
+  object-fit: cover;
+}
+.brand-mod-img {
+  position: absolute;
+  top: 272px;
+  left: 238px;
+  width: 578px;
+  height: 325px;
+  object-fit: cover;
+}
+.brand-img {
+  position: absolute;
+  top: 251px;
+  left: 947px;
+  width: 374px;
+  height: 468px;
+  object-fit: cover;
+}
+.brand-mog {
+  position: absolute;
+  top: 782px;
+  left: 651px;
+  width: 258px;
+  height: 322px;
+  object-fit: cover;
+}
+.brand-mod-2 {
+  position: absolute;
+  top: 736px;
+  left: 1042px;
+  width: 294px;
+  height: 368px;
+  object-fit: cover;
+}
+.brand-zpt {
+  position: absolute;
+  top: 1531px;
+  left: 968px;
+  width: 397px;
+  height: 496px;
+  object-fit: cover;
+}
+.brand-zpt-img {
+  position: absolute;
+  top: 1167px;
+  left: 626px;
+  width: 508px;
+  height: 635px;
+  object-fit: cover;
+}
+.brand-zpt-2 {
+  position: absolute;
+  top: 1404px;
+  left: 175px;
+  width: 420px;
+  height: 594px;
+  object-fit: cover;
+}

@@ -1,0 +1,147 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-me {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background-color: #0000aa;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item {
+  font-weight: 500;
+  font-size: 15px;
+  color: #242424;
+  white-space: nowrap;
+}
+.item:hover { opacity: 0.6; }
+
+/* 프로필 이미지 */
+.me-img {
+  position: absolute;
+  top: 144px;
+  left: 48px;
+  width: 241px;
+  height: 428px;
+  object-fit: cover;
+}
+
+/* 이름 타이틀 */
+.text-wrapper {
+  position: absolute;
+  top: 110px;
+  left: 47px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.14px;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+/* 자기소개 본문 */
+.hex-IP-STAMP {
+  position: absolute;
+  top: 141px;
+  left: 326px;
+  width: 951px;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: -0.11px;
+  line-height: 21px;
+  color: #ffffff;
+}
+
+/* 공통 섹션 타이틀/본문 */
+.SELECTED-EXPERIENCE,
+.SELECTED-PROJECTS,
+.SOFTWARE-design,
+.CURRENTLY-SM-future {
+  position: absolute;
+  width: 448px;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+  line-height: 25px;
+}
+.SELECTED-EXPERIENCE { top: 387px; left: 326px; }
+.SOFTWARE-design    { top: 513px; left: 326px; width: 546px; }
+.CURRENTLY-SM-future { top: 377px; left: 931px; }
+.SELECTED-PROJECTS  { top: 513px; left: 931px; }
+
+.span {
+  font-weight: 500;
+  letter-spacing: -0.01px;
+}
+.text-wrapper-2 {
+  font-weight: 400;
+  letter-spacing: -0.01px;
+}
+
+/* 상태 표시 */
+.div {
+  position: absolute;
+  top: 987px;
+  left: 1267px;
+  width: 152px;
+  font-weight: 200;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: -0.1px;
+  line-height: 1.6;
+}
+
+/* 팀리드 경력 */
+.team-lead {
+  position: absolute;
+  top: 412px;
+  left: 573px;
+  width: 352px;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+  line-height: 25px;
+}

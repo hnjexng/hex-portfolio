@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<title>Hello Hex | Hex</title>
+<link rel="stylesheet" href="captcha.css">
+<link rel="stylesheet" href="footer.css">
+</head>
+<body>
+
+<div class="scale-wrap">
+<div class="about-me-login">
+
+  <div class="header-navigation">
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="hex-logo"><img src="img/hex-logo.svg" alt="Hex" /></a>
+      </div>
+      <div class="menu-items">
+        <a class="item" href="about.html">About</a>
+        <a class="item" href="work.html">Work</a>
+        <a class="item" href="contact.html">Contact</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="capcha-box"></div>
+
+  <!-- 위아래로 흔들리는 Hex 아트 (실제 SVG) -->
+  <div class="hands-hex-art-move" id="hex-art">
+    <img src="img/hex-art-move.svg" alt="" class="hex-art-svg" />
+  </div>
+
+  <form id="captcha-form">
+    <div class="password">
+      <input type="text" id="captcha-input" class="password-input" autocomplete="off" placeholder="" />
+    </div>
+
+    <div class="capcha">
+      <img class="capcha-word-img" src="img/captcha-word.png" alt="Hello Hex" />
+    </div>
+
+    <div class="text-wrapper-1111">Type the word above</div>
+
+    <button type="submit" class="in-bortten">
+      <div class="rectangle"></div>
+      <div class="text-wrapper-1112">Come in</div>
+    </button>
+  </form>
+
+</div>
+</div>
+
+<!-- 공통 푸터 -->
+<div class="footer-scale-wrap">
+<footer class="site-footer">
+  <a href="index.html" class="footer-hex"><img src="img/hex-footer.png" alt="Hex" /></a>
+  <div class="footer-tagline">Visual Designer &amp; Content Creator based in Busan</div>
+
+  <div class="footer-contact">
+    <a href="mailto:inthexip@gmail.com">INTHEXIP@GMAIL.COM</a><br/>
+    <a href="https://instagram.com/inthexip" target="_blank">@inthexip &mdash; INSTAGRAM</a><br/>
+    BUSAN, KOREA
+  </div>
+
+  <nav class="footer-nav">
+    <a href="contact.html"><span class="marker">[+]</span>CONTACT</a>
+    <a href="captcha.html"><span class="marker">[+]</span>ABOUT</a>
+    <a href="work.html"><span class="marker">[-]</span>WORK INDEX</a>
+  </nav>
+
+  <div class="footer-index footer-index-1">
+    <div class="row"><span class="letter">A</span><span class="box">[&nbsp;]</span>#airlink</div>
+    <div class="sub">[&nbsp;] #ai-visual</div>
+    <div class="row"><span class="letter">B</span><span class="box">[&#9679;]</span>#brand-identity</div>
+    <div class="sub">[&nbsp;] #busan</div>
+    <div class="row"><span class="letter">C</span><span class="box">[&nbsp;]</span>#character-ip</div>
+    <div class="sub">[&nbsp;] #content</div>
+  </div>
+
+  <div class="footer-index footer-index-2">
+    <div class="row"><span class="letter">M</span><span class="box">[&#9679;]</span>#motion</div>
+    <div class="sub">[&nbsp;] #music-festival</div>
+    <div class="row"><span class="letter">P</span><span class="box">[&nbsp;]</span>#packaging</div>
+    <div class="sub">[&nbsp;] #premiere-pro</div>
+    <div class="row"><span class="letter">R</span><span class="box">[&nbsp;]</span>#reels</div>
+  </div>
+
+  <div class="footer-order">[&#9638;] ORDER BY DATE</div>
+  <div class="footer-year">&copy; 2026 이현정</div>
+  <button class="footer-backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})">[&#8593;] BACK TO TOP</button>
+</footer>
+</div>
+
+<script src="captcha.js"></script>
+<script src="footer.js"></script>
+</body>
+</html>

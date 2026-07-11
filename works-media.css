@@ -1,0 +1,175 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Inter", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+.scale-wrap {
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+.works-media {
+  position: relative;
+  width: 1440px;
+  height: 1557px;
+  background-color: #ffffff;
+  transform-origin: top left;
+}
+
+/* 헤더 */
+.header-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  z-index: 30;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #eef0f3;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+}
+.hex-logo { display: inline-flex; align-items: center; }
+.hex-logo img { height: 24px; width: auto; display: block; }
+.menu-items { display: flex; gap: 48px; }
+.item { font-weight: 500; font-size: 15px; color: #242424; white-space: nowrap; }
+.item:hover { opacity: 0.6; }
+
+/* 좌측 카테고리 네비게이션 - works-design.css와 동일한 규칙 재사용 */
+.category-nav {
+  position: absolute;
+  top: 199px;
+  left: 284px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  z-index: 5;
+}
+.cat-item {
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+  color: #000000;
+  white-space: nowrap;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+.cat-item:hover { opacity: 0.55; }
+.cat-active {
+  background-color: rgba(100, 141, 255, 0.49);
+}
+
+/* 프로젝트 텍스트 블록 */
+.media-text {
+  font-weight: 500;
+  color: #000000;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.media-motion-text {
+  position: absolute;
+  top: 510px;
+  left: 793px;
+  width: 462px;
+}
+.media-object-text {
+  position: absolute;
+  top: 1002px;
+  left: 665px;
+  width: 580px;
+}
+.media-kagome-text {
+  position: absolute;
+  top: 1391px;
+  left: 763px;
+  width: 580px;
+}
+
+/* 영상 박스 공통 */
+.media-video-box {
+  position: absolute;
+  background-color: #000000;
+  overflow: hidden;
+}
+.media-video-box iframe {
+  width: 100%;
+  height: calc(100% - 20px);
+  border: 0;
+  display: block;
+  margin-top: 20px;
+}
+
+/* 드래그 손잡이 바 - 여기를 잡고 영상/티저 박스를 옮김 (영상 클릭 재생은 그대로 가능) */
+.media-drag-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* 준비중 placeholder (티저) */
+.media-teaser-box {
+  position: absolute;
+  top: 334px;
+  left: 102px;
+  width: 571px;
+  height: 352px;
+  border: 1px solid #0000aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafaff;
+}
+.media-teaser-box span {
+  font-size: 14px;
+  color: #6c6c6c;
+  letter-spacing: -0.1px;
+}
+/* AIRLINK 8BIT MOTION 영상 */
+.media-video-8bit {
+  top: 238px;
+  left: 929px;
+  width: 405px;
+  height: 250px;
+}
+
+/* AIRLINK 3D OBJECT MOTION 영상 */
+.media-video-3d {
+  top: 737px;
+  left: 795px;
+  width: 405px;
+  height: 254px;
+}
+
+/* KAGOME 콜라보 영상 */
+.media-video-kagome {
+  top: 1166px;
+  left: 500px;
+  width: 405px;
+  height: 254px;
+}

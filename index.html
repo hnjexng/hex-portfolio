@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<title>COuRE | Hex</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="footer.css">
+</head>
+<body>
+
+<div class="scale-wrap">
+<div class="hero-home" id="hero-home">
+
+  <div class="header-navigation">
+    <header class="header">
+      <div class="container">
+        <div class="logo-wood"><a href="index.html" class="hex-logo"><img src="img/hex-logo.svg" alt="Hex" /></a></div>
+      </div>
+      <div class="menu-items">
+        <a class="item" href="captcha.html">About</a>
+        <a class="item" href="work.html">Work</a>
+        <a class="item" href="contact.html">Contact</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="text-wrapper" id="title-text">Choose your COuRE!</div>
+
+  <img class="big-portrait" id="big-portrait" src="" alt="" />
+  <img class="change-overlay" id="change-overlay" src="" alt="" />
+  <img class="name-label" id="name-label" src="" alt="" />
+
+  <div class="member" data-name="soi"
+       data-big="img/bigsoi.png" data-change="img/change-soi.png" data-nameimg="img/soiname.png"
+       style="top:315px; left:378px; width:114px; height:353px;">
+    <img class="member-img" src="img/soi-hero.png" alt="Soi" />
+  </div>
+
+  <div class="member" data-name="aeri"
+       data-big="img/bigaeri.png" data-change="img/aerichange.png" data-nameimg="img/aeriname.png"
+       style="top:313px; left:calc(50% - 57px); width:114px; height:338px;">
+    <img class="member-img" src="img/aeri-hero.png" alt="Aeri" />
+  </div>
+
+  <div class="member" data-name="yua"
+       data-big="img/bigyua.png" data-change="img/yuachange.png" data-nameimg="img/yuaname.png"
+       style="top:305px; left:801px; width:125px; height:353px;">
+    <img class="member-img" src="img/yua-hero.png" alt="Yua" />
+  </div>
+
+  <div class="member" data-name="tia"
+       data-big="img/bigtia.png" data-change="img/tiachange.png" data-nameimg="img/tianame.png"
+       style="top:313px; left:959px; width:88px; height:356px;">
+    <img class="member-img" src="img/tia-hero.png" alt="Tia" />
+  </div>
+
+  <div class="member" data-name="coco"
+       data-big="img/bigcoco.png" data-change="img/cocochange.png" data-nameimg="img/coconame.png"
+       style="width:7.71%; height:32.66%; top:31.64%; left:36.11%;">
+    <img class="member-img" src="img/coco-hero.png" alt="Coco" />
+  </div>
+
+  <a href="about.html" class="coure-logo-link">
+    <img class="coure-logo" src="img/coure-logo.png" alt="COuRE logo" />
+  </a>
+
+</div>
+</div>
+
+<!-- 공통 푸터 -->
+<div class="footer-scale-wrap">
+<footer class="site-footer">
+  <a href="index.html" class="footer-hex"><img src="img/hex-footer.png" alt="Hex" /></a>
+  <div class="footer-tagline">Visual Designer &amp; Content Creator based in Busan</div>
+
+  <div class="footer-contact">
+    <a href="mailto:inthexip@gmail.com">INTHEXIP@GMAIL.COM</a><br/>
+    <a href="https://instagram.com/inthexip" target="_blank">@inthexip &mdash; INSTAGRAM</a><br/>
+    BUSAN, KOREA
+  </div>
+
+  <nav class="footer-nav">
+    <a href="contact.html"><span class="marker">[+]</span>CONTACT</a>
+    <a href="captcha.html"><span class="marker">[+]</span>ABOUT</a>
+    <a href="work.html"><span class="marker">[-]</span>WORK INDEX</a>
+  </nav>
+
+  <div class="footer-index footer-index-1">
+    <div class="row"><span class="letter">A</span><span class="box">[&nbsp;]</span>#airlink</div>
+    <div class="sub">[&nbsp;] #ai-visual</div>
+    <div class="row"><span class="letter">B</span><span class="box">[&#9679;]</span>#brand-identity</div>
+    <div class="sub">[&nbsp;] #busan</div>
+    <div class="row"><span class="letter">C</span><span class="box">[&nbsp;]</span>#character-ip</div>
+    <div class="sub">[&nbsp;] #content</div>
+  </div>
+
+  <div class="footer-index footer-index-2">
+    <div class="row"><span class="letter">M</span><span class="box">[&#9679;]</span>#motion</div>
+    <div class="sub">[&nbsp;] #music-festival</div>
+    <div class="row"><span class="letter">P</span><span class="box">[&nbsp;]</span>#packaging</div>
+    <div class="sub">[&nbsp;] #premiere-pro</div>
+    <div class="row"><span class="letter">R</span><span class="box">[&nbsp;]</span>#reels</div>
+  </div>
+
+  <div class="footer-order">[&#9638;] ORDER BY DATE</div>
+  <div class="footer-year">&copy; 2026 이현정</div>
+  <button class="footer-backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})">[&#8593;] BACK TO TOP</button>
+</footer>
+</div>
+
+<script src="script.js"></script>
+<script src="footer.js"></script>
+<script>
+  // 1440px 고정 디자인을 화면 폭에 맞춰 통째로 스케일링
+  function scalePage() {
+    var wrap = document.getElementById('hero-home');
+    var outer = document.querySelector('.scale-wrap');
+    var designWidth = 1440;
+    var designHeight = 1024;
+    var scale = window.innerWidth / designWidth;
+    wrap.style.transform = 'scale(' + scale + ')';
+    outer.style.height = (designHeight * scale) + 'px';
+  }
+  window.addEventListener('resize', scalePage);
+  window.addEventListener('DOMContentLoaded', scalePage);
+  scalePage();
+</script>
+<!-- WELCOME SMF 팝업 -->
+<div class="welcome-smf-overlay" id="welcome-smf-overlay">
+  <div class="welcome-smf-modal">
+    <button class="welcome-smf-close" id="welcome-smf-close" aria-label="닫기">&times;</button>
+    <img src="img/welcome-smf-popup.png" alt="Welcome SMF" />
+  </div>
+</div>
+<style>
+  .welcome-smf-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .welcome-smf-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .welcome-smf-modal {
+    position: relative;
+    width: 380px;
+    max-width: 88vw;
+    max-height: 86vh;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    transform: translateY(12px);
+    transition: transform 0.3s ease;
+  }
+  .welcome-smf-overlay.is-visible .welcome-smf-modal {
+    transform: translateY(0);
+  }
+  .welcome-smf-modal img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .welcome-smf-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    color: #242424;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .welcome-smf-close:hover { background: #ffffff; }
+</style>
+<script>
+  (function () {
+    var overlay = document.getElementById('welcome-smf-overlay');
+    var closeBtn = document.getElementById('welcome-smf-close');
+    var SEEN_KEY = 'welcomeSmfPopupSeen';
+
+    function closePopup() {
+      overlay.classList.remove('is-visible');
+    }
+
+    if (!sessionStorage.getItem(SEEN_KEY)) {
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          overlay.classList.add('is-visible');
+        }, 400);
+      });
+      sessionStorage.setItem(SEEN_KEY, '1');
+    } else {
+      overlay.style.display = 'none';
+    }
+
+    closeBtn.addEventListener('click', closePopup);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closePopup();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePopup();
+    });
+  })();
+</script>
+</body>
+</html>
