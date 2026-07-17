@@ -104,10 +104,169 @@
   </div>
 
   <div class="footer-order">[&#9638;] ORDER BY DATE</div>
-  <div class="footer-year">&copy; 2026 이현정</div>
+  <div class="footer-year">&copy; 2026 イ・ヒョンジョン</div>
   <button class="footer-backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})">[&#8593;] BACK TO TOP</button>
 </footer>
 </div>
+
+<!-- ===== 모바일 전용 히어로 (768px 이하에서만 보임, 데스크톱 레이아웃은 전혀 안 건드림) ===== -->
+<div class="mobile-hero" id="mobile-hero">
+
+  <header class="mh-header">
+    <a href="index.html" class="mh-logo"><img src="img/hex-logo.svg" alt="Hex" /></a>
+    <nav class="mh-nav">
+      <a href="captcha.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <p class="mh-title">Choose your COuRE!</p>
+
+  <div class="mh-grid">
+    <a href="member-aeri.html" class="mh-card">
+      <img src="img/aeri-hero.png" alt="Aeri" />
+      <span>AERI</span>
+    </a>
+    <a href="member-yua.html" class="mh-card">
+      <img src="img/yua-hero.png" alt="Yua" />
+      <span>YUA</span>
+    </a>
+    <a href="member-tia.html" class="mh-card">
+      <img src="img/tia-hero.png" alt="Tia" />
+      <span>TIA</span>
+    </a>
+    <a href="member-soi.html" class="mh-card">
+      <img src="img/soi-hero.png" alt="Soi" />
+      <span>SOI</span>
+    </a>
+    <a href="member-coco.html" class="mh-card mh-card-wide">
+      <img src="img/coco-hero.png" alt="Coco" />
+      <span>COCO</span>
+    </a>
+  </div>
+
+  <a href="about.html" class="mh-coure-logo">
+    <img src="img/coure-logo.png" alt="COuRE logo" />
+  </a>
+
+</div>
+<style>
+  .mobile-hero { display: none; }
+
+  @media (max-width: 768px) {
+    /* 데스크톱 스케일 래퍼는 숨기고 모바일 전용 레이아웃만 표시 */
+    .scale-wrap { display: none; }
+    .mobile-hero {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      padding: 0 0 40px;
+      box-sizing: border-box;
+    }
+    .mh-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1.5px solid #eef0f3;
+    }
+    .mh-logo img { height: 20px; width: auto; display: block; }
+    .mh-nav { display: flex; gap: 18px; }
+    .mh-nav a {
+      font-family: "Inter", Helvetica, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: #242424;
+      text-decoration: none;
+    }
+    .mh-title {
+      text-align: center;
+      font-family: "Inter", Helvetica, sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      color: rgba(0, 0, 0, 0.55);
+      margin: 24px 0 16px;
+    }
+    .mh-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 16px;
+    }
+    .mh-card {
+      position: relative;
+      display: block;
+      border-radius: 4px;
+      overflow: hidden;
+      text-decoration: none;
+      background: #f2f2f2;
+      aspect-ratio: 0.67;
+    }
+    .mh-card-wide { grid-column: span 2; aspect-ratio: 1.4; }
+    .mh-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+    .mh-card span {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      font-family: "Inter", Helvetica, sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+    .mh-coure-logo {
+      display: block;
+      width: 96px;
+      margin: 28px auto 0;
+    }
+    .mh-coure-logo img { width: 100%; height: auto; display: block; }
+  @media (max-width: 768px) {
+    .footer-scale-wrap { display: none; }
+    .mobile-footer {
+      display: block;
+      padding: 32px 20px 40px;
+      background: #ffffff;
+      border-top: 1px solid #eef0f3;
+      font-family: "Atkinson Hyperlegible Mono", monospace;
+    }
+    .mobile-footer .mf-hex { font-size: 28px; font-weight: 700; color: #0b0b0b; }
+    .mobile-footer .mf-tagline { font-size: 12px; color: #3a3a3a; margin-top: 6px; }
+    .mobile-footer .mf-contact { margin-top: 20px; font-size: 12px; line-height: 1.8; }
+    .mobile-footer .mf-contact a { color: #0b0b0b; }
+    .mobile-footer .mf-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 20px; font-size: 13px; }
+    .mobile-footer .mf-nav a { color: #0b0b0b; text-decoration: none; }
+    .mobile-footer .mf-year { margin-top: 24px; font-size: 12px; color: #3a3a3a; }
+  }
+</style>
+<div class="mobile-footer" id="mobile-footer" style="display:none;">
+  <div class="mf-hex">Hex</div>
+  <div class="mf-tagline">Visual Designer &amp; Content Creator based in Busan</div>
+  <div class="mf-contact">
+    <a href="mailto:inthexip@gmail.com">INTHEXIP@GMAIL.COM</a><br/>
+    <a href="https://instagram.com/inthexip" target="_blank">@inthexip &mdash; INSTAGRAM</a><br/>
+    BUSAN, KOREA
+  </div>
+  <nav class="mf-nav">
+    <a href="contact.html">[+] CONTACT</a>
+    <a href="captcha.html">[+] ABOUT</a>
+    <a href="work.html">[-] WORK INDEX</a>
+  </nav>
+  <div class="mf-year">&copy; 2026 イ・ヒョンジョン</div>
+</div>
+<style>
+  @media (max-width: 768px) {
+    #mobile-footer { display: block !important; }
+  }
+</style>
+<!-- ===== 모바일 전용 히어로 끝 ===== -->
 
 <script src="script.js"></script>
 <script src="footer.js"></script>
@@ -126,15 +285,15 @@
   window.addEventListener('DOMContentLoaded', scalePage);
   scalePage();
 </script>
-<!-- WELCOME SMF 팝업 -->
-<div class="welcome-smf-overlay" id="welcome-smf-overlay">
-  <div class="welcome-smf-modal">
-    <button class="welcome-smf-close" id="welcome-smf-close" aria-label="닫기">&times;</button>
-    <img src="img/welcome-smf-popup.png" alt="Welcome SMF" />
+<!-- WELCOME XGALX 팝업 -->
+<div class="welcome-xgalx-overlay" id="welcome-xgalx-overlay">
+  <div class="welcome-xgalx-modal">
+    <button class="welcome-xgalx-close" id="welcome-xgalx-close" aria-label="閉じる">&times;</button>
+    <img src="img/welcome-xgalx-popup.png" alt="Welcome XGALX" />
   </div>
 </div>
 <style>
-  .welcome-smf-overlay {
+  .welcome-xgalx-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
@@ -146,11 +305,11 @@
     pointer-events: none;
     transition: opacity 0.3s ease;
   }
-  .welcome-smf-overlay.is-visible {
+  .welcome-xgalx-overlay.is-visible {
     opacity: 1;
     pointer-events: auto;
   }
-  .welcome-smf-modal {
+  .welcome-xgalx-modal {
     position: relative;
     width: 380px;
     max-width: 88vw;
@@ -161,15 +320,15 @@
     transform: translateY(12px);
     transition: transform 0.3s ease;
   }
-  .welcome-smf-overlay.is-visible .welcome-smf-modal {
+  .welcome-xgalx-overlay.is-visible .welcome-xgalx-modal {
     transform: translateY(0);
   }
-  .welcome-smf-modal img {
+  .welcome-xgalx-modal img {
     display: block;
     width: 100%;
     height: auto;
   }
-  .welcome-smf-close {
+  .welcome-xgalx-close {
     position: absolute;
     top: 8px;
     right: 10px;
@@ -184,13 +343,13 @@
     cursor: pointer;
     z-index: 2;
   }
-  .welcome-smf-close:hover { background: #ffffff; }
+  .welcome-xgalx-close:hover { background: #ffffff; }
 </style>
 <script>
   (function () {
-    var overlay = document.getElementById('welcome-smf-overlay');
-    var closeBtn = document.getElementById('welcome-smf-close');
-    var SEEN_KEY = 'welcomeSmfPopupSeen';
+    var overlay = document.getElementById('welcome-xgalx-overlay');
+    var closeBtn = document.getElementById('welcome-xgalx-close');
+    var SEEN_KEY = 'welcomeXgalxPopupSeen';
 
     function closePopup() {
       overlay.classList.remove('is-visible');

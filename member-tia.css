@@ -223,3 +223,21 @@ a { text-decoration: none; color: inherit; }
   background-color: #648dff7d;
   font-weight: 500;
 }
+
+/* ===== 일본어 오버레이 (ID 카드 위 Korean 텍스트를 컬러 박스+흰 텍스트로 덮음) ===== */
+.ma-jp-overlay {
+  background-color: #2b2b2b;
+  position: absolute;
+  z-index: 4;
+  color: #ffffff;
+  font-family: "Inter", Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+  box-sizing: border-box;
+  padding: 2px 6px;
+}
+.ma-jp-core  { top: 316px; left: 622px; width: 230px; height: 20px; font-size: 11px; }
+.ma-jp-note  { top: 344px; left: 622px; width: 300px; height: 18px; font-size: 10.5px; font-style: italic; }
+.ma-jp-line1 { top: 373px; left: 520px; width: 490px; height: 18px; font-size: 9.5px; }
+.ma-jp-line2 { top: 388px; left: 520px; width: 230px; height: 18px; font-size: 9.5px; font-weight: 600; }

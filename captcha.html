@@ -47,7 +47,29 @@
       <div class="rectangle"></div>
       <div class="text-wrapper-1112">Come in</div>
     </button>
+
+    <a href="about-me.html" class="captcha-skip">Skip &rarr;</a>
   </form>
+
+  <style>
+    .captcha-skip {
+      position: absolute;
+      top: 652px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 20px;
+      display: flex;
+      align-items: center;
+      font-family: "Inter", Helvetica, sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: #9a9a9a;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      z-index: 3;
+    }
+    .captcha-skip:hover { color: #242424; }
+  </style>
 
 </div>
 </div>
@@ -88,7 +110,7 @@
   </div>
 
   <div class="footer-order">[&#9638;] ORDER BY DATE</div>
-  <div class="footer-year">&copy; 2026 이현정</div>
+  <div class="footer-year">&copy; 2026 イ・ヒョンジョン</div>
   <button class="footer-backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})">[&#8593;] BACK TO TOP</button>
 </footer>
 </div>
